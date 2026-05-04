@@ -1,0 +1,58 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0f0f1a;--surface:#1a1a2e;--card:#222240;--accent:#6c63ff;--accent2:#ff6584;--green:#00c9a7;--yellow:#ffc75f;--text:#e0e0f0;--dim:#8888aa;--border:#333355;--radius:12px}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;padding:0}
+.container{max-width:900px;margin:0 auto;padding:20px}
+h1{font-size:2.2em;font-weight:800;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-align:center;margin:30px 0 10px}
+h2{font-size:1.5em;font-weight:700;color:var(--accent);margin:30px 0 15px;padding-bottom:8px;border-bottom:2px solid var(--border)}
+h3{font-size:1.15em;font-weight:600;color:var(--green);margin:20px 0 10px}
+h4{color:var(--yellow);margin:12px 0 6px}
+p,li{font-size:0.95em;color:var(--text)}
+ul,ol{padding-left:20px;margin:8px 0}
+li{margin:4px 0}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.hero{text-align:center;padding:40px 20px;background:linear-gradient(135deg,#1a1a3e,#2a1a4e);border-radius:var(--radius);margin-bottom:30px}
+.hero p{color:var(--dim);font-size:1em}
+.nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:20px 0 30px}
+.nav a{background:var(--card);padding:8px 16px;border-radius:20px;font-size:0.85em;border:1px solid var(--border);transition:all .2s}
+.nav a:hover,.nav a.active{background:var(--accent);color:#fff;border-color:var(--accent);text-decoration:none}
+.card{background:var(--card);border-radius:var(--radius);padding:20px;margin:15px 0;border:1px solid var(--border)}
+.q-card{background:var(--surface);border-left:4px solid var(--accent);border-radius:var(--radius);padding:16px 20px;margin:12px 0}
+.a-card{background:#1e1e38;border-left:4px solid var(--green);border-radius:var(--radius);padding:16px 20px;margin:8px 0 20px}
+.badge{display:inline-block;background:var(--accent);color:#fff;padding:2px 10px;border-radius:12px;font-size:0.75em;font-weight:600;margin-right:6px}
+.badge.green{background:var(--green)}
+.badge.yellow{background:#b8860b}
+.badge.red{background:var(--accent2)}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:0.9em}
+th{background:var(--accent);color:#fff;padding:8px 12px;text-align:left}
+td{padding:8px 12px;border-bottom:1px solid var(--border)}
+tr:hover td{background:rgba(108,99,255,0.08)}
+.formula{background:#1a1a30;border:1px solid var(--border);border-radius:8px;padding:12px 16px;margin:10px 0;font-family:'Courier New',monospace;font-size:0.95em;color:var(--yellow);overflow-x:auto}
+.tip{background:rgba(0,201,167,0.1);border:1px solid var(--green);border-radius:8px;padding:12px 16px;margin:10px 0}
+.tip::before{content:'💡 TIP: ';font-weight:700;color:var(--green)}
+.warn{background:rgba(255,101,132,0.1);border:1px solid var(--accent2);border-radius:8px;padding:12px 16px;margin:10px 0}
+.warn::before{content:'⚠️ KEY: ';font-weight:700;color:var(--accent2)}
+.graph-box{background:#12122a;border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin:12px 0;text-align:center}
+.graph-box svg{max-width:100%}
+details{margin:10px 0}
+details summary{cursor:pointer;font-weight:600;color:var(--accent);padding:8px 0;user-select:none}
+details summary:hover{color:var(--accent2)}
+.tag-row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+@media(max-width:768px){
+  .columns{grid-template-columns:1fr}
+  .container{padding:15px}
+  h1{font-size:1.8em}
+  .nav a{padding:6px 12px;font-size:0.8em}
+  .graph-box{padding:10px}
+}
+@media(max-width:480px){
+  h1{font-size:1.5em;margin:20px 0 10px}
+  .container{padding:10px}
+  .card, .q-card, .a-card{padding:12px;border-left-width:3px}
+  .nav{gap:6px}
+  .formula{font-size:0.85em;padding:10px}
+  .badge{font-size:0.7em}
+}
+.footer{text-align:center;padding:30px;color:var(--dim);font-size:0.85em;margin-top:40px;border-top:1px solid var(--border)}

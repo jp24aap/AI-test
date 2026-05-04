@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Test Paper 2 - A4 Revision Note</title>
+<style>
+  body {
+    font-family: 'Arial', sans-serif;
+    margin: 0; padding: 0;
+    background: #fff;
+    color: #000;
+    font-size: 11px; /* Small font for dense A4 packing */
+    line-height: 1.3;
+  }
+  .a4-page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 20px auto;
+    padding: 15mm;
+    background: white;
+    box-shadow: 0 0 5px rgba(0,0,0,0.1);
+    box-sizing: border-box;
+  }
+  @media print {
+    body { background: none; }
+    .a4-page { margin: 0; box-shadow: none; padding: 10mm; }
+    .no-print { display: none; }
+  }
+  h1 { text-align: center; font-size: 18px; margin: 0 0 10px 0; border-bottom: 2px solid #333; padding-bottom: 5px; }
+  h2 { font-size: 13px; margin: 10px 0 5px 0; border-bottom: 1px solid #ccc; color: #222; text-transform: uppercase; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+  .box { border: 1px solid #ddd; padding: 8px; border-radius: 4px; margin-bottom: 8px; }
+  .q { font-weight: bold; color: #0056b3; margin-bottom: 3px; display: block; }
+  .a { margin: 0; }
+  .highlight { background-color: #ffffcc; font-weight: bold; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 5px; }
+  th, td { border: 1px solid #999; padding: 3px; text-align: left; font-size: 10px; }
+  th { background: #f0f0f0; }
+  .nav { text-align: center; margin: 20px 0; }
+  .nav a { display: inline-block; padding: 8px 16px; background: #6c63ff; color: white; text-decoration: none; border-radius: 5px; font-size: 14px; }
+</style>
+</head>
+<body>
+
+<div class="nav no-print">
+  <a href="index.html">← Back to Study Guide Home</a>
+  <button onclick="window.print()" style="padding: 8px 16px; background: #00c9a7; color: white; border: none; border-radius: 5px; font-size: 14px; cursor: pointer; margin-left: 10px;">🖨️ Print as A4</button>
+</div>
+
+<div class="a4-page">
+  <h1>📄 TEST PAPER 2: EXAM REVISION SHEET (A4)</h1>
+  
+  <div class="grid">
+    <!-- LEFT COLUMN -->
+    <div>
+      <h2>1. Graphs & Search (Q1-Q4)</h2>
+      <div class="box">
+        <span class="q">DFS vs BFS Visitation Order</span>
+        <p class="a"><b>DFS (Depth First):</b> 1(Start) → 2(TopLeft) → 3(TopRight) → 4(BottomRight). Plunges deep.</p>
+        <p class="a"><b>BFS (Breadth First):</b> 1(Start) → 2(TopLeft) → 3(BottomLeft) → 4(TopRight). Layer by layer.</p>
+      </div>
+      <div class="box">
+        <span class="q">Best-First Search (h-only)</span>
+        <p class="a"><b>Path 1 (A=13, B=14, C=8, D=2):</b> Start → A → C → Target.</p>
+        <p class="a"><b>Path 2 (A=14, B=9, C=2, D=3):</b> Start → B → C → Target.</p>
+      </div>
+
+      <h2>2. Worlds & Cognition (Q5-Q9)</h2>
+      <div class="box">
+        <span class="q">8-Field World Tracking</span>
+        <p class="a"><b>Read 1, Move R, Read 4:</b> Fields: A(0),B(1),C(1),D(0),E(3),F(2),G(1),H(4). Started at <b>G</b> (G=1, move right → H=4).</p>
+        <p class="a"><b>Start 1, Move R, Prob of 3:</b> Fields with 1: B,C,G. B→C(1)✗ C→D(0)✗ G→H(4)✗. Probability = <b>0</b>.</p>
+      </div>
+      <div class="box">
+        <span class="q">Stigmergy & Situatedness</span>
+        <p class="a"><b>Stigmergy:</b> Indirect communication via environment modifications (e.g. ants leaving pheromone trails).</p>
+        <p class="a"><b>Situatedness:</b> Agent is embedded in its environment, behaviour shaped by local context & real-time sensing.</p>
+        <p class="a"><b>Overlap:</b> Situatedness provides the sensing that lets agents detect stigmergic signals — they complement each other.</p>
+      </div>
+      <div class="box">
+        <span class="q">Expected Utility & Evaluation</span>
+        <p class="a"><b>EU Calculation:</b> EU = (0.35×2) + (0.60×0) + (0.05×-10) = 0.7 + 0 - 0.5 = <span class="highlight">+0.2</span>. YES play (positive EU).</p>
+        <p class="a"><b>Fitness vs Reward:</b> Reward = immediate evaluation during life (learning/RL). Fitness = overall evaluation at end of life (selection/GA).</p>
+      </div>
+
+      <h2>3. Embodiment / Vehicles (Q10-Q12)</h2>
+      <div class="box">
+        <span class="q">State-Action Graph Drawing Rules</span>
+        <p class="a">Draw circular states (s1,s2,s3). Draw action nodes branching from states. Arrows from action nodes to resulting states with transition probabilities.</p>
+      </div>
+      <div class="box">
+        <span class="q">Braitenberg Vehicles</span>
+        <p class="a"><b>Drives towards light & turns AWAY:</b> <span class="highlight">Crossed Inhibitory</span>. Sensor L → Motor R, Sensor R → Motor L. Strong light = slow motor. Turns AWAY from light, speeds up into darkness.</p>
+        <p class="a"><b>Alternative:</b> <span class="highlight">Straight Excitatory</span>. Sensor L → Motor L. Strong light = fast motor. Turns away and speeds up (Fear behavior).</p>
+      </div>
+
+      <h2>4. Heuristics & A* (Q13-Q14)</h2>
+      <div class="box">
+        <span class="q">A* Step-by-Step (f = c + h)</span>
+        <p class="a">Heap tracks minimum f-values. Pop S→expand A(f=14),B(f=15),C(f=31). Pop A→D(c=14,f=18). Pop B→update D(c=10,f=14). Pop D→Target(c=15,f=15). Pop Target→DONE! Path: Start → B → D → Target. Optimal cost = <b>15</b>. Finish when Target is POPPED from heap.</p>
+      </div>
+      <div class="box">
+        <span class="q">Algorithm Relationships</span>
+        <p class="a"><b>Dijkstra:</b> Uses 'g' (actual cost). Optimal, blind. <b>Best-First:</b> Uses 'h' (heuristic). Directed, suboptimal. <b>A*:</b> Uses 'g+h'. Optimal (if h optimistic) and efficient.</p>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN -->
+    <div>
+      <h2>5. Reinforcement Learning (Q15-Q20)</h2>
+      <div class="box">
+        <span class="q">Experiences & Reward</span>
+        <p class="a"><b>Valid 4-Step Exp:</b> Must follow graph arrows. E.g., s4→a0→s2→a0→s4→a0→s2 (3 actions visited 4 states).</p>
+        <p class="a"><b>Reward Seq (s4→s2→s2→s1):</b> (s4,a1→s2)=-2. (s2,a1→s2)=-2. (s2,a1→s1)=action -2, arrival +5 = +3. Total = -2+(-2)+3 = <span class="highlight">-1</span>.</p>
+      </div>
+      <div class="box">
+        <span class="q">RL Theory</span>
+        <p class="a"><b>Learning Rate α=0:</b> Q(s,a) ← Q(s,a) + 0×[...] = Q(s,a). Q-values NEVER update. Agent learns <span class="highlight">nothing</span>.</p>
+        <p class="a"><b>Exploration Only:</b> Behaves purely randomly. Never exploits learned knowledge to maximize reward.</p>
+      </div>
+      <div class="box">
+        <span class="q">Q-Learning Calc (α=0.5, γ=1, MaxQ=1)</span>
+        <p class="a">Q(sa,ax)=3, Q(sa,ay)=4. Rewards: ax=5, ay=1.</p>
+        <p class="a">Ep 1 (Greedy ay): Q(ay) = 4 + 0.5*[1 + 1*1 - 4] = <span class="highlight">3</span></p>
+        <p class="a">Ep 2 (Tie, pick ax): Q(ax) = 3 + 0.5*[5 + 1*1 - 3] = <span class="highlight">4.5</span></p>
+        <p class="a">Ep 3 (Greedy ax): Q(ax) = 4.5 + 0.5*[5 + 1*1 - 4.5] = <span class="highlight">5.25</span></p>
+        <p class="a">Policy: Prefer <b>ax</b>.</p>
+      </div>
+
+      <h2>6. Game Theory (Q21-Q24)</h2>
+      <div class="box">
+        <span class="q">Payoff Calculation</span>
+        <p class="a">A=Cheat, B=Coop. P1:BBABB. P2:AABAB. Payoffs: A/A=1, A/B=2/0, B/A=0/2, B/B=4.</p>
+        <p class="a">Rounds: (B/A)->0/2, (B/A)->0/2, (A/B)->2/0, (B/A)->0/2, (B/B)->4/4. Total P1: <b>6</b>. Total P2: <b>10</b>.</p>
+      </div>
+      <div class="box">
+        <span class="q">Tit for Tat & Utility Maximization</span>
+        <p class="a"><b>P2 TfT vs P1(BBABB):</b> Start B, then copy P1's last move. Result: <b>BBBAB</b>.</p>
+        <p class="a"><b>Max P1 against P2(AABAB):</b> Best response to A is A(1>0). Best response to B is B(4>2). Sequence: <b>AABAB</b>.</p>
+      </div>
+      <div class="box">
+        <span class="q">Row/Col Selection (Minimax concept)</span>
+        <p class="a">Row A=(5,7|4,1|6,2). Row B=(5,6|4,9|7,4). Row C=(1,2|4,5|8,2).</p>
+        <p class="a">If P1 picks A, P2 picks Col A (7). P1 gets 5.<br>
+        If P1 picks B, P2 picks Col B (9). P1 gets 4.<br>
+        If P1 picks C, P2 picks Col B (5). P1 gets 4.</p>
+        <p class="a"><b>P1 chooses Row A</b> (guarantees highest minimum return of 5).</p>
+      </div>
+
+      <h2>7. Genetic Algorithms (Q25-Q28)</h2>
+      <div class="box">
+        <span class="q">Crossover (Point 3)</span>
+        <p class="a">IndA: AbR|tt. IndB: bGd|yX. IndC: tRX|yA.</p>
+        <p class="a"><b>A x B:</b> AbRyX & bGdtt.  <b>B x C:</b> bGdyA & tRXyX.</p>
+      </div>
+      <div class="box">
+        <span class="q">Mutation & Fitness</span>
+        <p class="a"><b>Mutation:</b> Change specific genes randomly. e.g. IndC(tRXyA) mutating genes 4,5 → tRXdR.</p>
+        <p class="a"><b>Fitness:</b> Count Case Switches. IndA(A-b-R-t-t): U-L-U-L = 3 switches. IndB: L-U-L-U = 3 switches. IndC: L-U-L-U = 3 switches. All fitness = <span class="highlight">3</span>.</p>
+        <p class="a"><b>GA Suitability:</b> Poor choice. Crossover disrupts adjacent case patterns. Fitness landscape is chaotic, making inheritance of "good" building blocks impossible.</p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Custom Mock Exam — AI Exam</title>
+<link rel="stylesheet" href="style.css">
+<style>.reveal-btn{background:var(--accent);color:#fff;border:none;padding:8px 18px;border-radius:8px;cursor:pointer;font-size:0.9em;margin-top:8px}.reveal-btn:hover{background:var(--accent2)}</style>
+</head>
+<body>
+<div class="container">
+<div class="nav">
+<a href="index.html">🏠 Home</a>
+<a href="test-paper-2-answers.html">📄 5COM2003-2425-B</a>
+<a href="test-paper-2-pdf-answers.html">📄 test paper 2.pdf</a>
+<a href="test-paper-2-revision.html">📄 A4 Note</a>
+<a href="official-mock-answers.html">📝 Official Mock</a>
+<a href="custom-mock-questions.html" class="active">📋 Custom Mock</a>
+<a href="custom-mock-answers.html">✅ Answers</a>
+<a href="cheat-sheet.html">⚡ Cheat Sheet</a>
+</div>
+
+<h1>📋 Custom Mock Exam</h1>
+<p style="text-align:center;color:var(--dim)">100 Points · 25+ Questions · 120 Minutes · Try it timed!</p>
+
+<h2>Section A: Agents, Worlds & Foundations (12 marks)</h2>
+<div class="q-card"><span class="badge">Q1</span> <span class="badge yellow">2 marks</span><br>Define what an <strong>intelligent agent</strong> is according to Russell & Norvig. Give one real-world example and identify its World, Actions, and Perception.</div>
+<div class="q-card"><span class="badge">Q2</span> <span class="badge yellow">2 marks</span><br>What is the difference between a <strong>discrete</strong> and <strong>continuous</strong> world? Why do we prefer discrete worlds in AI?</div>
+<div class="q-card"><span class="badge">Q3</span> <span class="badge yellow">2 marks</span><br>Explain the formal definition <strong>S × A → S</strong>. What does each letter stand for and what does the formula mean?</div>
+<div class="q-card"><span class="badge">Q4</span> <span class="badge yellow">3 marks</span><br>A robot vacuum has sensors: bump (reads 1), cliff detector (reads 0), dirt sensor (reads 0.7). Using fuzzy categories (0-0.3=clean, 0.3-0.7=moderate, 0.7-1=dirty):<br>(a) What category is the dirt level?<br>(b) What action should the vacuum take?<br>(c) What is <strong>sensor fusion</strong>?</div>
+<div class="q-card"><span class="badge">Q5</span> <span class="badge yellow">3 marks</span><br>Explain the difference between <strong>local view</strong> and <strong>global view</strong>. Why does an agent typically only have a local view?</div>
+
+<h2>Section B: Perception-Action & Markov Chains (12 marks)</h2>
+<div class="q-card"><span class="badge">Q6</span> <span class="badge yellow">3 marks</span><br>Draw and label the <strong>Perception-Action Loop</strong>. Explain what each component does.</div>
+<div class="q-card"><span class="badge">Q7</span> <span class="badge yellow">3 marks</span><br>Given this weather Markov Chain:<br>
+<table style="max-width:300px;margin:8px 0"><tr><th>Current\Next</th><th>Sunny</th><th>Rainy</th></tr><tr><td>Sunny</td><td>0.7</td><td>0.3</td></tr><tr><td>Rainy</td><td>0.4</td><td>0.6</td></tr></table>
+(a) If Sunny today, P(Rainy in 2 days)?<br>(b) What property of Markov Chains makes this possible?</div>
+<div class="q-card"><span class="badge">Q8</span> <span class="badge yellow">3 marks</span><br>Draw the State-Action Transition Graph:<br>
+<table style="max-width:400px;margin:8px 0"><tr><th>(s, a)</th><th>→ s1</th><th>→ s2</th></tr><tr><td>(s1, stay)</td><td>0.9</td><td>0.1</td></tr><tr><td>(s1, go)</td><td>0.3</td><td>0.7</td></tr><tr><td>(s2, stay)</td><td>0.2</td><td>0.8</td></tr><tr><td>(s2, go)</td><td>0.6</td><td>0.4</td></tr></table></div>
+<div class="q-card"><span class="badge">Q9</span> <span class="badge yellow">3 marks</span><br>Starting in s1, agent takes: <strong>go</strong>, then <strong>stay</strong>.<br>(a) List all possible paths. (b) Calculate P(ending in s1).</div>
+
+<h2>Section C: Embodiment (10 marks)</h2>
+<div class="q-card"><span class="badge">Q10</span> <span class="badge yellow">2 marks</span><br>Define <strong>Embodiment</strong> and <strong>Situatedness</strong>. How are they different?</div>
+<div class="q-card"><span class="badge">Q11</span> <span class="badge yellow">2 marks</span><br>What is <strong>Stigmergy</strong>? Give the classic ant example and explain how it works.</div>
+<div class="q-card"><span class="badge">Q12</span> <span class="badge yellow">3 marks</span><br>What is a <strong>Braitenberg Vehicle</strong>? Describe its components and how it appears intelligent.</div>
+<div class="q-card"><span class="badge">Q13</span> <span class="badge yellow">3 marks</span><br>Why is a chess <strong>Knight</strong> poorly suited to a grid world? What's better? How does this relate to embodiment?</div>
+
+<h2>Section D: Graphs & Heuristics (16 marks)</h2>
+<div class="q-card"><span class="badge">Q14</span> <span class="badge yellow">3 marks</span><br>Perform <strong>BFS</strong> from node A. Show queue at each step.<br>Adjacency: A→{B,C}, B→{A,E}, C→{A,D}, D→{C,F}, E→{B,F}, F→{D,E}</div>
+<div class="q-card"><span class="badge">Q15</span> <span class="badge yellow">2 marks</span><br>What data structure does DFS use vs BFS? Key difference in exploration?</div>
+<div class="q-card"><span class="badge">Q16</span> <span class="badge yellow">3 marks</span><br>Define a <strong>greedy algorithm</strong>. Why can it fail? Brief example.</div>
+<div class="q-card"><span class="badge">Q17</span> <span class="badge yellow">4 marks</span><br>Perform <strong>A*</strong> from Start to Target. Show heap and f=c+h at each step.<br>Start(h=100) →[50]→ A(h=80) →[30]→ Target(h=0)<br>Start(h=100) →[90]→ B(h=40) →[20]→ Target(h=0)</div>
+<div class="q-card"><span class="badge">Q18</span> <span class="badge yellow">4 marks</span><br>(a) What makes a heuristic <strong>optimistic</strong>?<br>(b) Two examples of optimistic heuristics<br>(c) What if heuristic overestimates?<br>(d) How is A* related to Dijkstra and Best First Search?</div>
+
+<h2>Section E: Reinforcement Learning (24 marks)</h2>
+<div class="q-card"><span class="badge">Q19</span> <span class="badge yellow">3 marks</span><br>Define in plain English: (a) Policy π (b) Reward function R(s,a,s') (c) MDP components</div>
+<div class="q-card"><span class="badge">Q20</span> <span class="badge yellow">4 marks</span><br>Gridworld: [Start]→[A]→[Goal], Goal=+10, Pit=-5, each move=-1<br>(a) Return G for Start→A→Goal (no discount)<br>(b) Same with γ=0.9<br>(c) Why use a discount factor?</div>
+<div class="q-card"><span class="badge">Q21</span> <span class="badge yellow">4 marks</span><br>(a) Write the <strong>Q-Learning update rule</strong> and explain each symbol.<br>(b) One-state world: Q=4, Reward=2, α=0.5, γ=1. New Q after one update?</div>
+<div class="q-card"><span class="badge">Q22</span> <span class="badge yellow">4 marks</span><br>Q-table: s1→Left:3,Right:7 | s2→Left:5,Right:2<br>(a) Greedy action in s1? s2?<br>(b) Problem with always greedy?<br>(c) Explain ε-greedy with ε=0.1<br>(d) Exploration vs Exploitation?</div>
+<div class="q-card"><span class="badge">Q23</span> <span class="badge yellow">4 marks</span><br>Write TWO valid 3-step experiences (start s1, use both actions). Compute likelihood.<br>
+<table style="max-width:350px;margin:8px 0"><tr><th>(s,a)</th><th>→s1</th><th>→s2</th></tr><tr><td>(s1,a1)</td><td>0.6</td><td>0.4</td></tr><tr><td>(s1,a2)</td><td>0.3</td><td>0.7</td></tr><tr><td>(s2,a1)</td><td>0.5</td><td>0.5</td></tr><tr><td>(s2,a2)</td><td>0.8</td><td>0.2</td></tr></table></div>
+<div class="q-card"><span class="badge">Q24</span> <span class="badge yellow">5 marks</span><br>(a) V(s) vs Q(s,a) difference?<br>(b) Formal definition of each<br>(c) SARSA vs Q-Learning update rule?<br>(d) Which converges faster?</div>
+
+<h2>Section F: Game Theory & Genetic Algorithms (26 marks)</h2>
+<div class="q-card"><span class="badge">Q25</span> <span class="badge yellow">4 marks</span><br>6 rounds with: Coop/Coop=3/3, Coop/Cheat=-2/4, Cheat/Coop=4/-2, Cheat/Cheat=1/1<br>P1: Coop,Coop,Cheat,Cheat,Coop,Coop | P2: Coop,Cheat,Cheat,Coop,Coop,Coop<br>(a) Total reward each? (b) Zero-sum?</div>
+<div class="q-card"><span class="badge">Q26</span> <span class="badge yellow">3 marks</span><br>Tit-for-Tat vs Always Cheat for 5 rounds (use Q25 matrix). Show rounds + totals.</div>
+<div class="q-card"><span class="badge">Q27</span> <span class="badge yellow">3 marks</span><br>(a) Nash Equilibrium? (b) Pareto Optimum? (c) Which game type has which?</div>
+<div class="q-card"><span class="badge">Q28</span> <span class="badge yellow">5 marks</span><br>Binary genomes: IndA:110100, IndB:001011, IndC:101110, IndD:010001<br>Fitness = #1s − (2 × gene3)<br>(a) Fitness of all 4 (b) Crossover two fittest at point 3 (c) Mutate gene 5 of children</div>
+<div class="q-card"><span class="badge">Q29</span> <span class="badge yellow">4 marks</span><br>(a) Fitness vs Reward? (b) 5 steps of GA? (c) Why does crossover work?</div>
+<div class="q-card"><span class="badge">Q30</span> <span class="badge yellow">3 marks</span><br>Define <strong>Emergence</strong>. Give two lecture examples (Sugarscape/Daisyworld).</div>
+<div class="q-card"><span class="badge">Q31</span> <span class="badge yellow">4 marks</span><br>(a) 3 types of agent interaction in MAS<br>(b) Cooperative vs Competitive?<br>(c) How does Daisyworld show a negative feedback loop?</div>
+
+<div class="card" style="text-align:center;margin-top:30px">
+<p style="font-size:1.2em;font-weight:700;color:var(--green)">Done? Check your answers! 👇</p>
+<a href="custom-mock-answers.html" class="reveal-btn" style="display:inline-block;text-decoration:none;font-size:1.1em;padding:12px 30px;margin-top:10px">✅ View All Answers →</a>
+</div>
+
+<div class="footer"><a href="index.html">← Home</a> · <a href="custom-mock-answers.html">Answers →</a></div>
+</div>
+</body></html>

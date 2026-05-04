@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Cheat Sheet — AI Exam</title><link rel="stylesheet" href="style.css">
+</head><body><div class="container">
+<div class="nav"><a href="index.html">🏠 Home</a><a href="test-paper-2-answers.html">📄 5COM2003-2425-B</a><a href="test-paper-2-pdf-answers.html">📄 test paper 2.pdf</a><a href="test-paper-2-revision.html">📄 A4 Note</a><a href="official-mock-answers.html">📝 Official Mock</a><a href="custom-mock-questions.html">📋 Custom Mock</a><a href="custom-mock-answers.html">✅ Answers</a><a href="cheat-sheet.html" class="active">⚡ Cheat Sheet</a></div>
+<h1>⚡ Quick Cheat Sheet</h1>
+<p style="text-align:center;color:var(--dim)">Every formula & definition on one page</p>
+
+<div class="columns">
+<div class="card"><h3>🤖 Agents</h3>
+<p><strong>Agent</strong> = perceives + acts</p>
+<p>Properties: intelligent, autonomous, embodied</p>
+<p><strong>S × A → S</strong> (State + Action → State)</p>
+<p>Worlds: Grid, Graph, Continuous vs Discrete</p></div>
+
+<div class="card"><h3>🔄 Dynamics & Sensors</h3>
+<p>Agent controls actions, NOT results</p>
+<p><strong>Sensor Fusion</strong> = combine sensors</p>
+<p><strong>Fuzzy Logic</strong> = continuous → categories</p>
+<p>Local view vs Global view</p></div>
+
+<div class="card"><h3>🔁 PA-Loop</h3>
+<p>Perceive → Decide → Act → World changes</p>
+<p><strong>Markov:</strong> next depends ONLY on current</p>
+<p>Multi-step P: multiply along path, sum paths</p></div>
+
+<div class="card"><h3>🧬 Embodiment</h3>
+<p><strong>Embodiment</strong> = body & acting</p>
+<p><strong>Situatedness</strong> = environment & sensing</p>
+<p><strong>Stigmergy</strong> = indirect comms (ants)</p>
+<p><strong>Braitenberg</strong> = 2 sensors, 2 motors</p></div>
+</div>
+
+<div class="card"><h3>📊 Graphs & Search</h3>
+<table><tr><th></th><th>DFS</th><th>BFS</th></tr>
+<tr><td>Structure</td><td>Stack (LIFO)</td><td>Queue (FIFO)</td></tr>
+<tr><td>Pattern</td><td>Deep first</td><td>Wide first</td></tr>
+<tr><td>Paths</td><td>Not minimal</td><td>Minimal length ✅</td></tr></table>
+<p>Both O(V+E). <strong>Greedy</strong> = locally optimal, may miss global. <strong>Prim's MST</strong> = greedy but globally optimal.</p></div>
+
+<div class="card"><h3>🎯 Heuristics & A*</h3>
+<table><tr><th>Algorithm</th><th>Uses</th><th>Optimal?</th></tr>
+<tr><td>Best First</td><td>h only</td><td>No</td></tr>
+<tr><td>Dijkstra</td><td>g only</td><td>Yes</td></tr>
+<tr><td><strong>A*</strong></td><td><strong>f = g + h</strong></td><td>If h optimistic</td></tr></table>
+<p><strong>Optimistic:</strong> h ≤ actual cost. Examples: Euclidean, Manhattan.</p></div>
+
+<div class="card"><h3>🎰 RL Formulas</h3>
+<div class="formula" style="font-size:0.85em">
+Return: G = R₁ + γR₂ + γ²R₃ + ...<br>
+Policy: π(s,a) = P(a|s)<br>
+Value: V(s) = E[G | state=s]<br>
+Q-fn: Q(s,a) = E[G | state=s, action=a]<br><br>
+<strong>Q-Learning:</strong><br>Q(S,A) ← Q(S,A) + α[R + γ·max Q(S',a) − Q(S,A)]<br><br>
+<strong>SARSA:</strong><br>Q(S,A) ← Q(S,A) + α[R + γ·Q(S',A') − Q(S,A)]
+</div>
+<p><strong>γ</strong>=discount | <strong>α</strong>=learn rate | <strong>ε</strong>=explore rate</p>
+<p>Q-Learning: off-policy (max) | SARSA: on-policy (actual)</p>
+<p>Explore=try new | Exploit=use best known</p></div>
+
+<div class="columns">
+<div class="card"><h3>🎲 Game Theory</h3>
+<p><strong>Zero-sum:</strong> gains+losses=0 → Pareto</p>
+<p><strong>Non-zero-sum:</strong> total varies → Nash</p>
+<p><strong>Nash:</strong> no benefit changing alone</p>
+<p><strong>TfT:</strong> start nice, copy opponent</p>
+<p>Calculate: read payoff matrix per round, sum totals</p></div>
+
+<div class="card"><h3>🧪 Genetic Algorithm</h3>
+<p>1. Define genome + fitness</p>
+<p>2. Random population</p>
+<p>3. Evaluate → Select → Crossover + Mutate</p>
+<p>4. Repeat until good enough</p>
+<p><strong>Fitness</strong>=evaluation(end) | <strong>Reward</strong>=guidance(each step)</p>
+<p><strong>Crossover:</strong> split + swap tails</p></div>
+</div>
+
+<div class="card"><h3>🌐 Multi-Agent Systems</h3>
+<p>Interactions: Reaction, Communication, Coordination, Negotiation</p>
+<p>Cooperative vs Competitive (or both)</p>
+<p><strong>Emergence:</strong> complex group behaviour from simple rules</p>
+<p><strong>Sugarscape:</strong> eat nearest → migration patterns</p>
+<p><strong>Daisyworld:</strong> grow at moderate temp → self-regulating planet (negative feedback)</p></div>
+
+<div class="footer">Good luck Jason! 🍀 You've got this! · <a href="index.html">← Home</a></div>
+</div></body></html>

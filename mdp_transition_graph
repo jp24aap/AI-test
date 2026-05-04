@@ -1,0 +1,29 @@
+// MDP State-Action Transition Graph
+digraph {
+	rankdir=LR
+	node [fillcolor=lightblue shape=circle style=filled]
+	s1 [label=s1]
+	s2 [label=s2]
+	s3 [label=s3]
+	node [fillcolor=lightgray height=0.4 shape=box style=filled width=0.6]
+	s1_walk [label=walk]
+	s2_walk [label=walk]
+	s3_walk [label=walk]
+	s2_run [label=run]
+	s3_run [label=run]
+	s1 -> s1_walk
+	s2 -> s2_walk
+	s3 -> s3_walk
+	s2 -> s2_run
+	s3 -> s3_run
+	s1_walk -> s2 [label=" 0.4"]
+	s1_walk -> s3 [label=" 0.6"]
+	s2_walk -> s1 [label=" 0.5"]
+	s2_walk -> s3 [label=" 0.5"]
+	s3_walk -> s1 [label=" 0.3"]
+	s3_walk -> s2 [label=" 0.7"]
+	s2_run -> s2 [label=" 0.7"]
+	s2_run -> s3 [label=" 0.3"]
+	s3_run -> s2 [label=" 0.4"]
+	s3_run -> s3 [label=" 0.6"]
+}

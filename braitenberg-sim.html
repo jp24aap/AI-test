@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Braitenberg Vehicle Simulator</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background-color: #1e1e24;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 0;
+            padding: 20px;
+        }
+        .controls {
+            background: #2b2b36;
+            padding: 15px 25px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+        select {
+            padding: 8px 12px;
+            font-size: 16px;
+            border-radius: 4px;
+            border: 1px solid #555;
+            background: #3c3c4a;
+            color: white;
+            cursor: pointer;
+        }
+        canvas {
+            background-color: #2b2b36;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            cursor: crosshair;
+        }
+        .instructions {
+            margin-top: 15px;
+            color: #aaa;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="controls">
+        <label for="modeSelect"><strong>Wiring Mode: </strong></label>
+        <select id="modeSelect">
+            <option value="straight_exc">Straight Excitatory (Coward)</option>
+            <option value="cross_exc">Cross Excitatory (Aggressor)</option>
+            <option value="straight_inh">Straight Inhibitory (Lover)</option>
+            <option value="cross_inh">Cross Inhibitory (Explorer)</option>
+        </select>
+    </div>
+
+    <!-- The canvas where we draw the simulation -->
+    <canvas id="simCanvas" width="800" height="500"></canvas>
+    
+    <div class="instructions">
+        Move your mouse over the canvas to control the Light Source (Yellow Circle).
+    </div>
+
+    <script>
+        const canvas = document.getElementById('simCanvas');
+        const ctx = canvas.getContext('2d');
+        const modeSelect = document.getElementById('modeSelect');
+
+        // State variables
+        let mouseX = canvas.width / 2;
+        let mouseY = 100;
+        const BASE_SPEED = 50;
+
+        // Vehicle properties (Static in center for visualization)
+        const car = {
+            x: canvas.width / 2,
+            y: canvas.height / 2 + 50,
+            width: 60,
+            height: 100
+        };
+
+        // Sensor positions relative to car
+        const leftSensor = { x: car.x - 30, y: car.y - 50 };
+        const rightSensor = { x: car.x + 30, y: car.y - 50 };
+
+        // Track mouse movement
+        canvas.addEventListener('mousemove', (e) => {
+            const rect = canvas.getBoundingClientRect();
+            mouseX = e.clientX - rect.left;
+            mouseY = e.clientY - rect.top;
+        });
+
+        // Calculate distance between two points
+        function getDistance(x1, y1, x2, y2) {
+            return Math.sqrt(Math.pow(x2 - x1, 2) + Math.pow(y2 - y1, 2));
+        }
+
+        // Main animation loop
+        function draw() {
+            // Clear canvas
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // 1. Calculate Sensor Activations based on distance to light
+            const maxDist = 400; // Distance at which light has 0 effect
+            let distL = getDistance(leftSensor.x, leftSensor.y, mouseX, mouseY);
+            let distR = getDistance(rightSensor.x, rightSensor.y, mouseX, mouseY);
+            
+            // Activation is higher when light is closer (0 to 50 scale)
+            let actL = Math.max(0, 50 * (1 - distL / maxDist));
+            let actR = Math.max(0, 50 * (1 - distR / maxDist));
+
+            // 2. Calculate Motor Speeds based on Wiring Mode
+            let mode = modeSelect.value;
+            let speedL = 0;
+            let speedR = 0;
+
+            if (mode === "straight_exc") {
+                speedL = BASE_SPEED + actL;
+                speedR = BASE_SPEED + actR;
+            } else if (mode === "cross_exc") {
+                speedL = BASE_SPEED + actR;
+                speedR = BASE_SPEED + actL;
+            } else if (mode === "straight_inh") {
+                speedL = Math.max(0, BASE_SPEED - actL);
+                speedR = Math.max(0, BASE_SPEED - actR);
+            } else if (mode === "cross_inh") {
+                speedL = Math.max(0, BASE_SPEED - actR);
+                speedR = Math.max(0, BASE_SPEED - actL);
+            }
+
+            // 3. Draw the Light Source
+            ctx.beginPath();
+            ctx.arc(mouseX, mouseY, 20, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(255, 235, 59, 0.8)';
+            ctx.shadowBlur = 30;
+            ctx.shadowColor = 'yellow';
+            ctx.fill();
+            ctx.shadowBlur = 0; // Reset shadow for other drawings
+
+            // 4. Draw the Vehicle Body
+            ctx.fillStyle = '#4a90e2';
+            ctx.fillRect(car.x - car.width/2, car.y - car.height/2, car.width, car.height);
+
+            // 5. Draw Sensors
+            ctx.fillStyle = '#ff4757';
+            ctx.beginPath(); ctx.arc(leftSensor.x, leftSensor.y, 8, 0, Math.PI*2); ctx.fill();
+            ctx.beginPath(); ctx.arc(rightSensor.x, rightSensor.y, 8, 0, Math.PI*2); ctx.fill();
+
+            // 6. Draw Wires based on mode
+            ctx.lineWidth = 3;
+            if (mode.includes("straight")) {
+                ctx.strokeStyle = mode.includes("exc") ? '#2ed573' : '#ff4757'; // Green for Exc, Red for Inh
+                // Left straight wire
+                ctx.beginPath(); ctx.moveTo(leftSensor.x, leftSensor.y); ctx.lineTo(leftSensor.x, car.y + 30); ctx.stroke();
+                // Right straight wire
+                ctx.beginPath(); ctx.moveTo(rightSensor.x, rightSensor.y); ctx.lineTo(rightSensor.x, car.y + 30); ctx.stroke();
+            } else {
+                ctx.strokeStyle = mode.includes("exc") ? '#2ed573' : '#ff4757';
+                // Left to Right cross wire
+                ctx.beginPath(); ctx.moveTo(leftSensor.x, leftSensor.y); ctx.lineTo(rightSensor.x, car.y + 30); ctx.stroke();
+                // Right to Left cross wire
+                ctx.beginPath(); ctx.moveTo(rightSensor.x, rightSensor.y); ctx.lineTo(leftSensor.x, car.y + 30); ctx.stroke();
+            }
+
+            // 7. Draw Motors / Wheels
+            ctx.fillStyle = '#333';
+            ctx.fillRect(car.x - car.width/2 - 10, car.y + 10, 10, 30); // Left wheel
+            ctx.fillRect(car.x + car.width/2, car.y + 10, 10, 30);      // Right wheel
+
+            // 8. Draw Speed Bars (UI)
+            ctx.fillStyle = 'white';
+            ctx.font = '16px Arial';
+            ctx.fillText(`Left Motor: ${Math.round(speedL)}`, 50, 400);
+            ctx.fillText(`Right Motor: ${Math.round(speedR)}`, canvas.width - 200, 400);
+
+            // Left Speed Bar
+            ctx.fillStyle = '#2ed573';
+            ctx.fillRect(50, 410, speedL * 1.5, 20);
+            // Right Speed Bar
+            ctx.fillRect(canvas.width - 200, 410, speedR * 1.5, 20);
+
+            // 9. Draw Turn Direction Arrow
+            ctx.fillStyle = 'white';
+            ctx.font = '20px Arial';
+            let diff = speedR - speedL;
+            if (Math.abs(diff) < 2) {
+                ctx.fillText("Driving Straight", car.x - 65, car.y + 90);
+            } else if (diff > 0) {
+                // Right is faster, turning Left
+                ctx.fillText("Turning LEFT ↰", car.x - 70, car.y + 90);
+            } else {
+                // Left is faster, turning Right
+                ctx.fillText("Turning RIGHT ↱", car.x - 75, car.y + 90);
+            }
+
+            // Loop the animation
+            requestAnimationFrame(draw);
+        }
+
+        // Start the animation
+        draw();
+    </script>
+</body>
+</html>
